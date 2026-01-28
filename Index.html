@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piggy 🐷 & Piggu 🐷</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffe6f2, #ffd6e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 360px;
+    position: relative;
+    z-index: 2;
+}
+
+.character {
+    font-size: 90px;
+    display: inline-block;
+    animation: float 2s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-15px) scale(1.1); }
+    50% { transform: translateY(-30px) scale(1.2); }
+    75% { transform: translateY(-15px) scale(1.1); }
+}
+
+@keyframes angryShake {
+    0% { transform: translateX(0) rotate(0deg); }
+    20% { transform: translateX(-10px) rotate(-10deg); }
+    40% { transform: translateX(10px) rotate(10deg); }
+    60% { transform: translateX(-10px) rotate(-10deg); }
+    80% { transform: translateX(10px) rotate(10deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+h1 {
+    color: #ff5c8a;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+p {
+    color: #ff6f9f;
+    font-size: 15px;
+    min-height: 60px;
+}
+
+button {
+    border: none;
+    padding: 10px 18px;
+    margin: 8px;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.yes { background: #ff6f9f; color: white; }
+.no { background: #aaa; color: white; position: relative; }
+
+button:hover { transform: scale(1.1); }
+
+.heart, .minipig {
+    position: absolute;
+    font-size: 18px;
+    animation: hearts 6s linear infinite;
+    z-index: 1;
+}
+
+.minipig {
+    font-size: 25px;
+}
+
+@keyframes hearts {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.final-screen {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,230,242,0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 25px;
+    color: #ff5c8a;
+    text-align: center;
+    z-index: 999;
+    display: none;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity:0;}
+    to { opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgmusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+<div class="card">
+    <div class="character" id="char">🐷💞🐷</div>
+    <h1 id="title">Piggy… Piggu wants to say something 💭</h1>
+    <p id="text"></p>
+    <button class="yes" onclick="next()">Click Here 💗</button>
+    <button class="no" onmouseover="moveNo(this)" onclick="angry()">No 🙈</button>
+</div>
+
+<div class="final-screen" id="final">
+    💖 Piggu loves Piggy forever 💖<br>
+    🐷💞🐷 <br>
+    Always yours… ❤️
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+    step++;
+    const text = document.getElementById("text");
+    const char = document.getElementById("char");
+    const title = document.getElementById("title");
+
+    char.style.animation = "float 2s ease-in-out infinite";
+
+    if(step === 1){
+        text.innerText = "Since Feb 14, 2024, my life has felt softer, safer, and happier because of you.";
+        char.innerText = "🐷🥰🐷";
+    }
+    else if(step === 2){
+        text.innerText = "No matter how you are, my love for you never changes.";
+        char.innerText = "💖🐷💖";
+    }
+    else if(step === 3){
+        text.innerText = "Even on your quiet days, your tired days, your hard days… I still choose you.";
+        char.innerText = "🐷🤍🐷";
+    }
+    else if(step === 4){
+        text.innerText = "Even in your hard times, I will be there — beside you always.";
+        char.innerText = "🐷🫶🐷";
+    }
+    else if(step === 5){
+        text.innerText = "Even if you don’t feel like going out, I never feel sad…";
+        char.innerText = "🐷😊";
+    }
+    else if(step === 6){
+        text.innerText = "Because as long as you are with me, anywhere becomes my favorite place.";
+        char.innerText = "🏡🐷💞";
+    }
+    else if(step === 7){
+        text.innerText = "Your presence is my comfort, your voice my calm, your smile my peace.";
+        char.innerText = "😇🐷";
+    }
+    else if(step === 8){
+        text.innerText = "I don’t just love you for who you are… I love how my heart feels with you.";
+        char.innerText = "💓🐷";
+    }
+    else if(step === 9){
+        text.innerText = "I promise to stay, to understand, to care, and to love you gently every day.";
+        char.innerText = "🤝🐷";
+    }
+    else if(step === 10){
+        text.innerText = "Through every moment, every day, my heart is yours.";
+        char.innerText = "💞🐷💞";
+    }
+    else {
+        // Final screen with heart explosion
+        document.getElementById("final").style.display = "flex";
+        explodeHearts();
+    }
+}
+
+// Angry reaction for No button
+function angry(){
+    const char = document.getElementById("char");
+    const text = document.getElementById("text");
+    text.innerText = "😡 Piggy!! Don’t press nooo! Piggu is upset now! 😡";
+    char.innerText = "🐷💢🐷";
+    char.style.animation = "angryShake 0.5s infinite";
+}
+
+// Move No button randomly
+function moveNo(btn){
+    const x = Math.random()*200-100;
+    const y = Math.random()*200-100;
+    btn.style.transform = `translate(${x}px,${y}px)`;
+}
+
+// Floating hearts continuously
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.innerText="💗";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},500);
+
+// Mini bouncy piggies
+setInterval(()=>{
+    const pig=document.createElement("div");
+    pig.className="minipig";
+    pig.style.left=Math.random()*100+"vw";
+    pig.style.top="100vh";
+    pig.innerText="🐷";
+    document.body.appendChild(pig);
+    pig.style.transition="top 6s linear, left 6s linear";
+    setTimeout(()=>{
+        pig.style.top="-50px";
+        pig.style.left=(Math.random()*100)+"vw";
+    },50);
+    setTimeout(()=>pig.remove(),6000);
+},800);
+
+// Final explosion of hearts
+function explodeHearts(){
+    for(let i=0;i<50;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.style.left=Math.random()*100+"vw";
+        h.style.top=Math.random()*100+"vh";
+        h.style.fontSize=(15+Math.random()*20)+"px";
+        h.style.position="fixed";
+        h.innerText="💖";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
